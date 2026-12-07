@@ -9,14 +9,13 @@ const items = [
   "Athéna",
   "Sisyphe",
   "Hermès",
-  "Ambrosia",
-  "Orphée",
   "Atlas",
-  "Héphaïstos",
   "Cerbère",
 ];
 
-const doubled = [...items, ...items];
+// Each half must be wider than the screen, otherwise the loop shows a gap
+const half = [...items, ...items];
+const doubled = [...half, ...half];
 
 export default function ScrollingSection() {
   const [paused, setPaused] = useState(false);
@@ -30,7 +29,7 @@ export default function ScrollingSection() {
       <div
         className="inline-flex whitespace-nowrap"
         style={{
-          animation: "marquee 28s linear infinite",
+          animation: "marquee 42s linear infinite",
           animationPlayState: paused ? "paused" : "running",
         }}
       >

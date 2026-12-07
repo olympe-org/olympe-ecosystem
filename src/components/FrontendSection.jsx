@@ -21,9 +21,9 @@ const projects = [
       { label: "voir le site", link: "https://elysium.olympe.center" },
     ],
     metrics: [
-      { value: "+ 1400", label: "musiques" },
-      { value: "+ 850", label: "artistes" },
-      { value: "+ 1100", label: "albums" },
+      { value: "+ 1500", label: "musiques" },
+      { value: "+ 860", label: "artistes" },
+      { value: "+ 1150", label: "albums" },
     ],
     images: [
       { label: "Page d'accueil", image: "/images/elysium-preview-home.webp" },
@@ -46,70 +46,6 @@ const projects = [
       },
     ],
   },
-  {
-    inProgress: true,
-    project: "Héphaïstos",
-    title: "Studio de création vidéo",
-    stack: [
-      "React19",
-      "TypeScript",
-      "Vite",
-      "Tailwind CSS",
-      "Redux Toolkit",
-      "React Router",
-      "Axios",
-      "Shadcn/UI",
-      "Qrcode.React",
-    ],
-    links: [
-      { label: "voir le code", link: "https://hephaistos-code.olympe.center" },
-      { label: "voir le site", link: "https://hephaistos.olympe.center" },
-    ],
-    metrics: [
-      { value: "+ 150", label: "vidéos créées" },
-      { value: "+ 240", label: "clips utilisés" },
-      { value: "+ 2h", label: "de contenu" },
-      { value: "+ 1750€", label: "générés" },
-    ],
-    images: [
-      {
-        label: "Section d'accueil",
-        image: "/images/hephaistos-preview-home.webp",
-      },
-      {
-        label: "Sélectionner un template et un mode",
-        image: "/images/hephaistos-preview-templates.webp",
-      },
-      {
-        label: "Configuration",
-        image: "/images/hephaistos-preview-configuration.webp",
-      },
-      {
-        label: "Sélectionner une source vidéo",
-        image: "/images/hephaistos-preview-youtube.webp",
-      },
-      {
-        label: "Paramètres de la vidéo",
-        image: "/images/hephaistos-preview-video-settings.webp",
-      },
-      {
-        label: "Suivi de la création de la vidéo",
-        image: "/images/hephaistos-preview-download.webp",
-      },
-      {
-        label: "Email de fin de rendu",
-        image: "/images/hephaistos-preview-email.webp",
-      },
-      {
-        label: "Partage du rendu",
-        image: "/images/hephaistos-preview-share-link.webp",
-      },
-      {
-        label: "Page utilisateur",
-        image: "/images/hephaistos-preview-user-page.webp",
-      },
-    ],
-  },
 ];
 
 export default function FrontendSection() {
@@ -120,7 +56,7 @@ export default function FrontendSection() {
     >
       <SectionTitle
         eyebrow="Frontend"
-        title="Interfaces"
+        title="Interface"
       />
       <div className="flex flex-col gap-4 mt-16">
         {projects.map((project) => (

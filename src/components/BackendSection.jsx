@@ -61,13 +61,7 @@ const docker = [
     links: [],
   },
   {
-    service: "Orphée",
-    description: "Génération vidéo",
-    stack: ["FastAPI", "FFmpeg", "yt-dlp", "Deno"],
-    links: [],
-  },
-  {
-    service: "Altas",
+    service: "Atlas",
     description: "Serveur OVH qui accueille tout le Docker",
     stack: ["Ubuntu", "Docker Compose"],
     links: [],
@@ -94,43 +88,6 @@ const interfaces = [
       { label: "voir le code", link: "https://elysium-code.olympe.center" },
     ],
   },
-  {
-    project: "Héphaïstos",
-    description:
-      "Interface de configuration et de génération des vidéos par Orphée. Paramétrage du contenu, prévisualisation et déclenchement du pipeline de rendu",
-    stack: [
-      "React19",
-      "TypeScript",
-      "Vite",
-      "Tailwind CSS",
-      "Redux Toolkit",
-      "React Router",
-      "Axios",
-      "Shadcn/UI",
-      "Qrcode.React",
-    ],
-    links: [
-      { label: "voir le site", link: "https://hephaistos.olympe.center" },
-      { label: "voir le code", link: "https://hephaistos-code.olympe.center" },
-    ],
-  },
-];
-
-const extension = [
-  {
-    name: "Ambrosia",
-    tag: { label: "", type: "deprecated" },
-    description:
-      "Extension Chrome qui captait les cookies YouTube et les transmettait à Orphée via Héphaïstos, pour garder l'authentification à jour",
-    stack: ["JS", "Manifest V3"],
-    links: [
-      { label: "voir l'extension", link: "https://ambrosia.olympe.center" },
-      {
-        label: "voir le code",
-        link: "https://ambrosia-code.olympe.center",
-      },
-    ],
-  },
 ];
 
 const anim = (visible, delay = 0) => ({
@@ -141,25 +98,12 @@ const anim = (visible, delay = 0) => ({
     : undefined,
 });
 
-const tagStyles = {
-  deprecated:
-    "text-[9px] h-5 flex items-center tracking-[0.08em] uppercase px-2.5 rounded-full border border-dashed border-(--muted) text-(--muted) opacity-50",
-};
-
-function ServiceItem({ name, description, links, stack, target, tag }) {
+function ServiceItem({ name, description, links, stack, target }) {
   return (
     <li className="border-b border-(--border) pb-3.5 grid gap-2">
       <div className={listItem}>
         <div className={itemLeft}>
-          <div className="flex items-center gap-2">
-            <span className={itemCompany}>{name}</span>
-            {tag && (
-              <span className={tagStyles[tag.type]}>
-                {tag.label ||
-                  (tag.type === "deprecated" ? "Dépréciée" : tag.type)}
-              </span>
-            )}
-          </div>
+          <span className={itemCompany}>{name}</span>
           <span className={itemRole}>{description}</span>
           <div className="flex flex-wrap gap-2">
             {stack.map((el) => (
@@ -206,11 +150,9 @@ export default function BackendSection() {
   const { ref: ref1, visible: v1 } = useReveal(140);
   const { ref: ref2, visible: v2 } = useReveal(140);
   const { ref: ref3, visible: v3 } = useReveal(140);
-  const { ref: ref4, visible: v4 } = useReveal(140);
   const { ref: refCTA, visible: vCTA } = useReveal(140);
   const { ref: refDocker, visible: vDocker } = useReveal(140);
   const { ref: refInterfaces, visible: vInterfaces } = useReveal(140);
-  const { ref: refExtension, visible: vExtension } = useReveal(140);
 
   useEffect(() => {
     const ro = new ResizeObserver(() => {
@@ -285,17 +227,7 @@ export default function BackendSection() {
               style={{ ...bioParagraphStyle, ...anim(v3) }}
             >
               <strong>Elysium les met en scène</strong> dans une interface web
-              inspirée de Spotify — classements, statistiques, exploration.
-            </p>
-            <p
-              ref={ref4}
-              className={bioParagraph}
-              style={{ ...bioParagraphStyle, ...anim(v4) }}
-            >
-              <strong>Orphée génère automatiquement</strong> des vidéos courtes
-              au format TikTok à partir de l'interface Héphaïstos. Un Raspberry
-              Pi configuré en proxy contourne les restrictions YouTube pour que
-              le pipeline ne soit jamais bloqué.
+              inspirée de Spotify : classements, statistiques, exploration.
             </p>
             <a
               ref={refCTA}
@@ -358,7 +290,7 @@ export default function BackendSection() {
             ref={refInterfaces}
             style={anim(vInterfaces)}
           >
-            <h3 className={detailHeading}>Interfaces</h3>
+            <h3 className={detailHeading}>Interface</h3>
             <ul>
               {interfaces.map((item) => (
                 <ServiceItem
@@ -368,26 +300,6 @@ export default function BackendSection() {
                   links={item.links}
                   stack={item.stack}
                   target={target}
-                />
-              ))}
-            </ul>
-          </div>
-
-          <div
-            ref={refExtension}
-            style={anim(vExtension)}
-          >
-            <h3 className={detailHeading}>Extension</h3>
-            <ul>
-              {extension.map((item) => (
-                <ServiceItem
-                  key={item.name}
-                  name={item.name}
-                  description={item.description}
-                  links={item.links}
-                  stack={item.stack}
-                  target={target}
-                  tag={item.tag}
                 />
               ))}
             </ul>

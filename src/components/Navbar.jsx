@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 
 const links = [
   { label: "Architecture", id: "architecture" },
-  { label: "Interfaces", id: "interfaces" },
+  { label: "Interface", id: "interfaces" },
   { label: "Contact", id: "contact" },
 ];
 

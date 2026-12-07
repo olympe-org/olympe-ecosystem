@@ -73,10 +73,11 @@ export default function HeroSection({ onReady }) {
                 "slideUpFade 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.9s both",
             }}
           >
-            Olympe automatise la donnée musicale, du scraping à la génération de
-            vidéo.
+            Olympe automatise la donnée musicale : Artémis la scrape, Élysium
+            l'affiche.
             <br />
-            Des services inspirés des dieux grecs, orchestrés en continu.
+            Entre les deux, des services inspirés des dieux grecs, orchestrés en
+            continu.
           </p>
           <div className="flex flex-col items-end max-[900px]:items-start gap-2.5">
             <Pill
